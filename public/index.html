@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIMS | College Influencer Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>CIMS<span>.</span></h2>
+            <p>CREATOR MANAGEMENT</p>
+        </div>
+
+        <p class="nav-heading">MENU</p>
+
+        <nav>
+            <a href="#" class="active">▦ &nbsp; Dashboard</a>
+            <a href="#students-section">♙ &nbsp; Students</a>
+            <a href="#influencers-section">✦ &nbsp; Influencers</a>
+            <a href="#social-section">◎ &nbsp; Social Media</a>
+            <a href="#campaigns-section">◈ &nbsp; Campaigns</a>
+            <a href="#reports-section">▤ &nbsp; Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>College Influencer</p>
+            <h3>Management System</h3>
+            <span>Academic Project • 2026</span>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Overview</p>
+                <h1>Dashboard</h1>
+                <p class="subtitle">Welcome back! Here's what's happening in your college community.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">C</div>
+                <div>
+                    <strong>Admin</strong>
+                    <p>Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <div>
+                <span class="welcome-tag">CIMS OVERVIEW</span>
+                <h2>Manage. Connect. Influence.</h2>
+                <p>Your college's creator community, all in one place.</p>
+            </div>
+            <div class="banner-decoration">✦</div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="card">
+                <div class="card-icon">♙</div>
+                <p>Total Students</p>
+                <h2 id="total-students">0</h2>
+                <span>Registered students</span>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">✦</div>
+                <p>Total Influencers</p>
+                <h2 id="total-influencers">0</h2>
+                <span>Creator community</span>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">◎</div>
+                <p>Social Accounts</p>
+                <h2 id="total-accounts">0</h2>
+                <span>Connected platforms</span>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">◈</div>
+                <p>Active Campaigns</p>
+                <h2 id="active-campaigns">0</h2>
+                <span>Ongoing campaigns</span>
+            </div>
+
+        </section>
+
+        <!-- Students Section -->
+        <section class="students-section" id="students-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">STUDENT DIRECTORY</p>
+                    <h2>Registered Students</h2>
+                    <p>Manage and view your college student community.</p>
+                </div>
+            </div>
+
+            <div class="student-form">
+                <h3>+ Add New Student</h3>
+
+                <div class="form-grid">
+                    <input type="text" id="student-name" placeholder="Full Name">
+                    <input type="email" id="student-email" placeholder="Email Address">
+                    <input type="text" id="student-department" placeholder="Department">
+                    <input type="number" id="student-year" placeholder="Year of Study">
+                    <input type="text" id="student-phone" placeholder="Phone Number">
+                </div>
+
+                <button onclick="addStudent()">Add Student +</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-list"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Influencers Section -->
+        <section id="influencers-section" class="future-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">CREATOR COMMUNITY</p>
+                    <h2>Influencer Management ✨</h2>
+                    <p>Discover and manage your college influencers.</p>
+                </div>
+            </div>
+
+
+<div class="form-grid">
+
+    <select id="influencer-student">
+        <option value="">Select Student</option>
+    </select>
+
+    <select id="influencer-platform">
+        <option value="">Select Platform</option>
+        <option value="Instagram">Instagram</option>
+        <option value="YouTube">YouTube</option>
+        <option value="Facebook">Facebook</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <input type="text" id="influencer-username" placeholder="Username">
+
+    <input type="url" id="influencer-url" placeholder="Profile URL">
+
+    <input type="number" id="influencer-followers" placeholder="Followers">
+
+</div>
+
+<button onclick="addInfluencer()">Add Influencer +</button>
+
+
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Platform</th>
+                            <th>Username</th>
+                            <th>Profile URL</th>
+                            <th>Followers</th>
+                        </tr>
+                    </thead>
+                    <tbody id="influencers-list"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Social Media Section -->
+        <section id="social-section" class="future-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">SOCIAL CONNECT ✨</p>
+                    <h2>Social Media Accounts</h2>
+                    <p>Explore all student social media profiles.</p>
+                </div>
+            </div>
+
+            <div class="student-form">
+    <h3>+ Add Social Media Account</h3>
+
+    <div class="form-grid">
+        <input type="number" id="social-student-id" placeholder="Student ID">
+
+        <select id="social-platform">
+            <option value="">Select Platform</option>
+            <option value="Instagram">Instagram</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Facebook">Facebook</option>
+            <option value="LinkedIn">LinkedIn</option>
+        </select>
+
+        <input type="text" id="social-username" placeholder="Username">
+
+        <input type="text" id="social-url" placeholder="Profile URL">
+
+        <input type="number" id="social-followers" placeholder="Followers">
+    </div>
+
+    <button onclick="addSocialAccount()">Add Account +</button>
+</div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Platform</th>
+                            <th>Username</th>
+                            <th>Profile</th>
+                            <th>Followers</th>
+                        </tr>
+                    </thead>
+                    <tbody id="social-accounts-list"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Campaigns Section -->
+        <section id="campaigns-section" class="future-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">CAMPAIGN HUB ✨</p>
+                    <h2>Campaign Management</h2>
+                    <p>Explore and manage all college campaigns.</p>
+                </div>
+            </div>
+
+            <div class="student-form">
+    <h3>+ Add New Campaign</h3>
+
+    <div class="form-grid">
+        <select id="campaign-club">
+    <option value="">Select Club</option>
+    <option value="1">Tech Club</option>
+    <option value="2">Cultural Club</option>
+    <option value="3">Sports Club</option>
+    <option value="4">Photography Club</option>
+</select>
+
+        <input type="text" id="campaign-name" placeholder="Campaign Name">
+
+        <input type="text" id="campaign-objective" placeholder="Campaign Objective">
+
+        <input type="date" id="campaign-start">
+
+        <input type="date" id="campaign-end">
+
+        <select id="campaign-status">
+            <option value="Planned">Planned</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Completed">Completed</option>
+        </select>
+    </div>
+
+    <button onclick="addCampaign()">Add Campaign +</button>
+</div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campaign ID</th>
+                            <th>Campaign Name</th>
+                            <th>Objective</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="campaigns-list"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Reports & Analytics Section -->
+        <section id="reports-section" class="future-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">ANALYTICS HUB ✨</p>
+                    <h2>Reports & Analytics</h2>
+                    <p>Get an overview of your college creator community.</p>
+                </div>
+            </div>
+
+            <!-- Reports Statistics -->
+            <div class="stats">
+
+                <div class="card">
+                    <div class="card-icon">◈</div>
+                    <p>Total Campaigns</p>
+                    <h2 id="report-campaigns">0</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">♙</div>
+                    <p>Total Students</p>
+                    <h2 id="report-students">0</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">◎</div>
+                    <p>Total Social Accounts</p>
+                    <h2 id="report-accounts">0</h2>
+                </div>
+
+            </div>
+
+            <!-- Platform Statistics -->
+            <div class="student-form">
+                <h3>Platform-wise Account Statistics</h3>
+                <div id="platform-stats"></div>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 CIMS | College Influencer Management System</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
