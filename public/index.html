@@ -99,6 +99,29 @@
 
         </section>
 
+
+<!-- Dashboard Charts -->
+<section class="dashboard-charts">
+
+    <div class="chart-card">
+        <h3>Social Media Distribution</h3>
+        <p>Platform-wise social media accounts</p>
+        <canvas id="platformChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Campaign Overview</h3>
+        <p>Campaigns by their current status</p>
+        <canvas id="campaignChart"></canvas>
+    </div>
+
+</section>
+
+
+
+
+
+
         <!-- Students Section -->
         <section class="students-section" id="students-section">
 
@@ -110,7 +133,9 @@
                 </div>
             </div>
 
-            <div class="student-form">
+            <button onclick="exportStudentsCSV()">📥 Export Students CSV</button>
+
+            <div class="student-form"> 
                 <h3>+ Add New Student</h3>
 
                 <div class="form-grid">
@@ -359,6 +384,7 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="script.js"></script>
 
 </body>

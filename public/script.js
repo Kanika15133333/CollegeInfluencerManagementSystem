@@ -357,3 +357,219 @@ function addInfluencer() {
         alert("Something went wrong!");
     });
 }
+
+
+
+// CIMS Single Page Navigation
+
+const navLinks = document.querySelectorAll('.sidebar nav a');
+
+const pageSections = {
+    'Dashboard': [],
+    'Students': ['students-section'],
+    'Influencers': ['influencers-section'],
+    'Social Media': ['social-section'],
+    'Campaigns': ['campaigns-section'],
+    'Reports': ['reports-section']
+};
+
+const welcomeBanner = document.querySelector('.welcome-banner');
+const dashboardStats = document.querySelector('.main-content > .stats');
+const allSections = [
+    'students-section',
+    'influencers-section',
+    'social-section',
+    'campaigns-section',
+    'reports-section'
+];
+
+function showPage(pageName) {
+
+    // Hide all sections
+    allSections.forEach(id => {
+        document.getElementById(id).classList.add('page-hidden');
+    });
+
+    // Hide dashboard overview
+    welcomeBanner.classList.add('page-hidden');
+    dashboardStats.classList.add('page-hidden');
+    document.querySelector('.dashboard-charts').classList.add('page-hidden');
+
+    // Show selected page
+    if (pageName === 'Dashboard') {
+        welcomeBanner.classList.remove('page-hidden');
+        dashboardStats.classList.remove('page-hidden');
+        document.querySelector('.dashboard-charts').classList.remove('page-hidden'); 
+    } else {
+        pageSections[pageName].forEach(id => {
+            document.getElementById(id).classList.remove('page-hidden');
+        });
+    }
+
+    // Update active sidebar tab
+    navLinks.forEach(link => {
+        link.classList.toggle(
+            'active',
+            link.textContent.trim().includes(pageName)
+        );
+    });
+
+    // Update page heading
+    document.querySelector('.topbar h1').textContent = pageName;
+    document.querySelector('.breadcrumb').textContent =
+        'Workspace / ' + pageName;
+
+    // Go to top
+    window.scrollTo(0, 0);
+}
+
+// Sidebar click events
+navLinks.forEach(link => {
+    link.addEventListener('click', function(event) {
+        event.preventDefault();
+
+        const pageName = this.textContent
+            .replace(/[▦♙✦◎◈▤]/g, '')
+            .trim();
+
+        if (pageSections.hasOwnProperty(pageName)) {
+            showPage(pageName);
+        }
+    });
+});
+
+// Open Dashboard first
+showPage('Dashboard');  
+
+
+// 10. Dashboard Charts
+
+// Social Media Platform Chart
+fetch('/api/reports')
+    .then(response => response.json())
+    .then(data => {
+
+        const platformData = data.platformStats || [];
+
+        new Chart(document.getElementById('platformChart'), {
+            type: 'doughnut',
+            data: {
+                labels: platformData.map(item => item.platform),
+                datasets: [{
+                    data: platformData.map(item => Number(item.totalAccounts)),
+                    backgroundColor: [
+                        '#B9A5E8',
+                        '#F5B8CF',
+                        '#A8D8D8',
+                        '#FFD59E',
+                        '#AFC8F5'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    })
+    .catch(error => console.log('Platform Chart Error:', error));
+
+
+// Campaign Status Chart
+fetch('/api/campaigns')
+    .then(response => response.json())
+    .then(campaigns => {
+
+        const statuses = ['Planned', 'Ongoing', 'Completed'];
+
+        const campaignCounts = statuses.map(status =>
+            campaigns.filter(campaign =>
+                campaign.status?.toLowerCase() === status.toLowerCase()
+            ).length
+        );
+
+        new Chart(document.getElementById('campaignChart'), {
+            type: 'bar',
+            data: {
+                labels: statuses,
+                datasets: [{
+                    label: 'Number of Campaigns',
+                    data: campaignCounts,
+                    backgroundColor: [
+                        '#B9A5E8',
+                        '#A8D8D8',
+                        '#F5B8CF'
+                    ],
+                    borderRadius: 8,
+                    barThickness: 45
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    })
+    .catch(error => console.log('Campaign Chart Error:', error));
+
+
+
+    // Export Students to CSV
+function exportStudentsCSV() {
+
+    const table = document.querySelector('#students-section table');
+    const rows = table.querySelectorAll('tr');
+
+    let csv = [];
+
+    rows.forEach(row => {
+        const columns = row.querySelectorAll('th, td');
+
+        const rowData = Array.from(columns).map(column => {
+            return '"' + column.innerText.replace(/"/g, '""') + '"';
+        });
+
+        csv.push(rowData.join(','));
+    });
+
+    const csvContent = '\uFEFF' + csv.join('\n');
+
+    const blob = new Blob([csvContent], {
+        type: 'text/csv;charset=utf-8;'
+    });
+
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'CIMS_Students.csv';
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+
+
+
+
+
+

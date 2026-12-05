@@ -398,6 +398,55 @@ console.log("AFTER REPORTS ROUTE");
 
 
 
+// Recent Activity API
+app.get('/api/recent-activity', (req, res) => {  
+    console.log("RECENT ACTIVITY ROUTE HIT"); 
+
+    const sql = `
+        SELECT *
+        FROM (
+            SELECT
+                'Student' AS activity_type,
+                CONCAT('New student added: ', full_name) AS description,
+                created_at
+            FROM Students
+
+            UNION ALL
+
+            SELECT
+                'Social Account' AS activity_type,
+                CONCAT('New ', platform, ' account added: @', username) AS description,
+                created_at
+            FROM Social_Media_Accounts
+
+            UNION ALL
+
+            SELECT
+                'Campaign' AS activity_type,
+                CONCAT('New campaign created: ', campaign_name) AS description,
+                created_at
+            FROM Campaigns
+        ) AS activities
+        ORDER BY created_at DESC
+        LIMIT 10
+    `;
+
+    db.query(sql, (err, results) => {
+        if (err) {
+            console.log("Recent Activity Error:", err);
+            return res.status(500).json({
+                success: false,
+                message: err.message
+            });
+        }
+
+        res.json(results);
+    });
+});
+
+
+
+
 // Test database connection
 app.get('/api/test-db', (req, res) => {
     db.query('SELECT 1 AS result', (err, results) => {
@@ -419,7 +468,7 @@ app.get('/api/test-db', (req, res) => {
 console.log("Influencers API Registered");
 
 console.log(
-    app.router.stack
+    app.router.stack                                  
         .map(layer => layer.route?.path)
         .filter(Boolean)
 );
@@ -432,6 +481,25 @@ console.log(
         .filter(layer => layer.route?.path === '/api/influencers')
         .map(layer => layer.route.methods)
 );
+
+
+// Common College Password Login
+app.post('/api/login', (req, res) => {
+    const { password } = req.body;
+
+    if (password === process.env.CIMS_PASSWORD) {
+        return res.json({
+            success: true,
+            message: "Login successful!"
+        });
+    }
+
+    res.status(401).json({
+        success: false,
+        message: "Incorrect college password!"
+    });
+});
+
 
 // Start server
 app.listen(PORT, () => {

@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIMS Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: url('logincloud.jpeg') center/cover no-repeat;
+}
+
+.login-box {
+    width: 370px;
+    padding: 40px 35px;
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+h1 {
+    font-size: 30px;
+    background: linear-gradient(90deg, #ff69a6, #8065dc, #31a9cf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #55718e;
+    margin-bottom: 28px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #b5cce0;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ff80b5, #8b80e8);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.footer {
+    margin-top: 22px;
+    color: #607d9b;
+    font-size: 13px;
+}
+
+#message {
+    margin-top: 15px;
+    color: #d93656;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>✨ Welcome to CIMS! 🌈</h1>
+
+    <p class="subtitle">Your Campus, Your Community!</p>
+
+    <form id="loginForm">
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter College Password"
+            required
+        >
+
+        <button type="submit">Let's Explore! 🚀</button>
+    </form>
+
+    <p id="message"></p>
+
+    <p class="footer">
+        Connecting Students • Ideas • Opportunities
+    </p>
+
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const password = document.getElementById('password').value;
+    const message = document.getElementById('message');
+
+    try {
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ password })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            window.location.href = '/index.html';
+        } else {
+            message.textContent = result.message;
+        }
+
+    } catch (error) {
+        message.textContent = 'Server connection failed!';
+    }
+});
+</script>
+
+</body>
+</html>
