@@ -6,7 +6,7 @@ The system helps colleges organize influencer activities, manage social media pr
 
 🌐 Project Links
 
-Live Demo: College Influencer Management System
+Live Demo: https://collegeinfluencermanagementsystem.onrender.com
 
 GitHub Repository: View Source Code
 
